@@ -548,6 +548,10 @@ function sambungKontrol(): void {
     map.setPaintProperty("ews-bahaya", "raster-opacity", Number((e.target as HTMLInputElement).value) / 100);
   });
 
+  // Terapkan centang yang sudah diubah sebelum peta selesai dimuat.
+  for (const id of ["tog-radius", "tog-label", "tog-kec", "tog-kel", "tog-sungai", "tog-genangan", "tog-jalur", "tog-bahaya", ...URUT_JENIS.map((j) => `tog-${j}`)]) {
+    $(id).dispatchEvent(new Event("change"));
+  }
   const basemap = $<HTMLSelectElement>("peta-dasar");
   try {
     const simpan = localStorage.getItem(KUNCI_BASEMAP);
