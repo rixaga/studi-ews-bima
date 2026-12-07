@@ -262,20 +262,42 @@ function pasangLapisan(): void {
     layout: { visibility: "none" },
     paint: { "fill-color": ["match", ["get", "kelas"], 1, "#FFE082", 2, "#FFB74D", "#E57373"], "fill-opacity": 0.6 },
   });
-  tambah({
-    id: "ews-sungai-selubung",
-    type: "line",
-    source: "sungai",
-    layout: { "line-cap": "round", "line-join": "round" },
-    paint: { "line-color": "#ffffff", "line-opacity": 0.95, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 6.5, 13, 9, 16, 14] },
-  });
+  // Garis sungai turunan peta JPEG 2016: cadangan, mati sejak awal.
   tambah({
     id: "ews-sungai",
     type: "line",
     source: "sungai",
-    layout: { "line-cap": "round", "line-join": "round" },
-    paint: { "line-color": "#0091EA", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 3.5, 13, 5.5, 16, 9] },
+    layout: { visibility: "none", "line-cap": "round", "line-join": "round" },
+    paint: { "line-color": "#7E57C2", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.5, 15, 3], "line-dasharray": [2, 1.5], "line-opacity": 0.9 },
   });
+  // Sungai OpenStreetMap dari sumber peta dasar: menyambung dan posisinya tepat.
+  if (map.getSource("openmaptiles")) {
+    const lebarSungai: maplibregl.ExpressionSpecification = [
+      "interpolate", ["linear"], ["zoom"],
+      10, ["match", ["get", "class"], "river", 3, 1],
+      13, ["match", ["get", "class"], "river", 5, 2.5],
+      16, ["match", ["get", "class"], "river", 9, 5],
+    ];
+    const saring: maplibregl.FilterSpecification = ["match", ["get", "class"], ["river", "stream", "canal", "drain"], true, false];
+    tambah({
+      id: "ews-sungai-osm-selubung",
+      type: "line",
+      source: "openmaptiles",
+      "source-layer": "waterway",
+      filter: saring,
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": "#ffffff", "line-opacity": 0.95, "line-width": ["+", lebarSungai, 3] as unknown as maplibregl.ExpressionSpecification },
+    });
+    tambah({
+      id: "ews-sungai-osm",
+      type: "line",
+      source: "openmaptiles",
+      "source-layer": "waterway",
+      filter: saring,
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": "#0091EA", "line-width": lebarSungai },
+    });
+  }
   tambah({
     id: "ews-kel-selubung",
     type: "line",
@@ -371,8 +393,9 @@ function pasangLapisan(): void {
   });
 
   // Sungai di atas semua garis lain, tepat di bawah ikon peralatan.
-  map.moveLayer("ews-sungai-selubung", "ews-titik");
-  map.moveLayer("ews-sungai", "ews-titik");
+  for (const id of ["ews-sungai", "ews-sungai-osm-selubung", "ews-sungai-osm"]) {
+    if (map.getLayer(id)) map.moveLayer(id, "ews-titik");
+  }
 
   const [w, s, e, n] = batasKota();
   map.fitBounds([w, s, e, n], { padding: 40, duration: 0 });
@@ -524,7 +547,8 @@ function sambungKontrol(): void {
   tampil("tog-label", ["ews-titik-label"]);
   tampil("tog-kec", ["ews-kec", "ews-kec-label"]);
   tampil("tog-kel", ["ews-kel", "ews-kel-label"]);
-  tampil("tog-sungai", ["ews-sungai", "ews-sungai-selubung"]);
+  tampil("tog-sungai", ["ews-sungai-osm", "ews-sungai-osm-selubung"].filter((id) => map.getLayer(id)));
+  tampil("tog-sungai-2016", ["ews-sungai"]);
   const legenda = (input: string, lapisan: string[], legendaId: string) => {
     const el = $<HTMLInputElement>(input);
     el.addEventListener("change", () => {
@@ -561,7 +585,7 @@ function sambungKontrol(): void {
   });
 
   // Terapkan centang yang sudah diubah sebelum peta selesai dimuat.
-  for (const id of ["tog-radius", "tog-label", "tog-kec", "tog-kel", "tog-sungai", "tog-genangan", "tog-jalur", "tog-bahaya", ...URUT_JENIS.map((j) => `tog-${j}`)]) {
+  for (const id of ["tog-radius", "tog-label", "tog-kec", "tog-kel", "tog-sungai", "tog-sungai-2016", "tog-genangan", "tog-jalur", "tog-bahaya", ...URUT_JENIS.map((j) => `tog-${j}`)]) {
     $(id).dispatchEvent(new Event("change"));
   }
   const basemap = $<HTMLSelectElement>("peta-dasar");

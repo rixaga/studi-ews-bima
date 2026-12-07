@@ -36,7 +36,8 @@ Isi kolom `penduduk` (dan `sumber`) pada `data/penduduk_kelurahan.csv` untuk 41 
 Tiga lapisan bisa dinyalakan dan dimatikan di peta:
 
 - **Genangan banjir Desember 2016**: shapefile `data/sumber/genangan_2016/Inundasi2016` (UTM 50S), dibuat Pemerintah Kota Bima bersama Oxfam dengan dukungan DFAT Australia. Ada 445 poligon, kira-kira 2.089 ha. Kolom `GRIDCODE` 1/2/3 dibaca sebagai kedalaman < 25 cm, 25–75 cm, dan > 75 cm. Pembacaan ini disimpulkan dari legenda peta dan luas tiap kelas, dan belum dikonfirmasi oleh pembuat data.
-- **Sungai (peta inundasi 2016)**: garis biru diambil dari gambar peta `Inundasi 2106.jpeg`, yang tidak disimpan di repo karena ukurannya 10 MB. Gambar ditempatkan ke UTM dengan mencocokkan piksel genangan merah ke poligon kelas 3. Di pusat kota garis sungai tertutup warna genangan sehingga tidak ikut.
+- **Sungai (OpenStreetMap)**: lapisan utama, diambil dari petak peta dasar OpenFreeMap (`waterway`), ditebalkan dan digambar di atas garis batas.
+- **Sungai dari peta inundasi 2016** (mati sejak awal): garis biru diambil dari gambar peta `Inundasi 2106.jpeg`, yang tidak disimpan di repo karena ukurannya 10 MB. Gambar ditempatkan ke UTM dengan mencocokkan piksel genangan merah ke poligon kelas 3. Di pusat kota garis sungai tertutup warna genangan sehingga tidak ikut.
 - **Perkiraan jalur aliran dari sensor TMA**: jalur terpendek di dalam genangan 2016, ditambah garis sungai, dari tiap sensor sampai tepi barat genangan di Teluk Bima. Hasilnya Dam Lela (Jatibaru) mengarah ke Sirene Jatiwangi dan Pane, sedangkan Kumbe dan Nungga mengarah ke Sirene Paruga, dan Nungga juga melewati dekat Sirene Penatoi. Ini perkiraan dari pola genangan, bukan model hidrologi. Batas DAS dan waktu tempuh menunggu DEM.
 
 Bangun ulang dengan `python scripts/aliran_2016.py "/path/ke/Inundasi 2106.jpeg"`. Tanpa argumen, garis sungai yang sudah ada dipakai ulang dan hanya genangan serta jalur yang dihitung ulang.

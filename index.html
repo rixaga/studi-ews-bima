@@ -108,8 +108,10 @@
                 </section>
                 <section>
                   <p class="label-grup">Banjir 2016 &amp; aliran</p>
-                  <label class="switch"><input id="tog-sungai" type="checkbox" checked /> Sungai (peta inundasi 2016)</label>
-                  <ul class="kelas"><li><i class="garis" style="border-top:5px solid #0091EA;box-shadow:0 0 0 1.5px #fff"></i> Biru tebal di atas garis lain; diambil dari peta JPEG; di pusat kota tertutup genangan</li></ul>
+                  <label class="switch"><input id="tog-sungai" type="checkbox" checked /> Sungai (OpenStreetMap)</label>
+                  <ul class="kelas"><li><i class="garis" style="border-top:5px solid #0091EA;box-shadow:0 0 0 1.5px #fff"></i> Sungai utama tebal, anak sungai dan saluran lebih tipis, di atas garis lain</li></ul>
+                  <label class="switch"><input id="tog-sungai-2016" type="checkbox" /> Sungai dari peta inundasi 2016</label>
+                  <ul class="kelas"><li><i class="garis" style="border-top:2.5px dashed #7E57C2"></i> Diambil dari gambar JPEG; terputus di bawah genangan, posisi bisa meleset</li></ul>
                   <label class="switch"><input id="tog-genangan" type="checkbox" /> Genangan banjir Desember 2016</label>
                   <ul class="kelas" id="genangan-legenda" hidden>
                     <li><i class="kotak-isi" style="background:#FFE082"></i> &lt; 25 cm</li>
@@ -196,7 +198,13 @@
                   <td>Shapefile <code>Inundasi2016</code> (UTM 50S), 445 poligon, ±2.089 ha. Hasil deliniasi survei lapangan dan simulasi kedalaman banjir 2016. GRIDCODE 1/2/3 dibaca sebagai &lt; 25 cm, 25–75 cm, &gt; 75 cm (disimpulkan dari legenda peta).</td>
                 </tr>
                 <tr>
-                  <td>Sungai dan perkiraan jalur aliran</td>
+                  <td>Sungai (lapisan utama)</td>
+                  <td>OpenStreetMap, lewat petak OpenFreeMap</td>
+                  <td>ODbL</td>
+                  <td>Lapisan <code>waterway</code> kelas river, stream, canal, dan drain dari petak peta dasar, digambar ulang lebih tebal di atas garis batas.</td>
+                </tr>
+                <tr>
+                  <td>Sungai dari peta 2016 dan perkiraan jalur aliran</td>
                   <td>Turunan dari peta inundasi 2016</td>
                   <td>—</td>
                   <td>Garis sungai diambil dari warna biru peta JPEG yang ditempatkan ke UTM dengan mencocokkan genangan. Jalur aliran = jalur terpendek di dalam genangan 2016 dari tiap sensor TMA sampai Teluk Bima. Perkiraan, bukan model hidrologi; batas DAS menunggu DEM. Skrip: <code>scripts/aliran_2016.py</code>.</td>
