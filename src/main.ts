@@ -272,11 +272,11 @@ function pasangLapisan(): void {
   });
   // Sungai OpenStreetMap dari sumber peta dasar: menyambung dan posisinya tepat.
   if (map.getSource("openmaptiles")) {
-    const lebarSungai: maplibregl.ExpressionSpecification = [
+    const lebar = (tambahan: number): maplibregl.ExpressionSpecification => [
       "interpolate", ["linear"], ["zoom"],
-      10, ["match", ["get", "class"], "river", 3, 1],
-      13, ["match", ["get", "class"], "river", 5, 2.5],
-      16, ["match", ["get", "class"], "river", 9, 5],
+      10, ["match", ["get", "class"], "river", 3 + tambahan, 1 + tambahan],
+      13, ["match", ["get", "class"], "river", 5 + tambahan, 2.5 + tambahan],
+      16, ["match", ["get", "class"], "river", 9 + tambahan, 5 + tambahan],
     ];
     const saring: maplibregl.FilterSpecification = ["match", ["get", "class"], ["river", "stream", "canal", "drain"], true, false];
     tambah({
@@ -286,7 +286,7 @@ function pasangLapisan(): void {
       "source-layer": "waterway",
       filter: saring,
       layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": "#ffffff", "line-opacity": 0.95, "line-width": ["+", lebarSungai, 3] as unknown as maplibregl.ExpressionSpecification },
+      paint: { "line-color": "#ffffff", "line-opacity": 0.95, "line-width": lebar(3) },
     });
     tambah({
       id: "ews-sungai-osm",
@@ -295,7 +295,7 @@ function pasangLapisan(): void {
       "source-layer": "waterway",
       filter: saring,
       layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": "#0091EA", "line-width": lebarSungai },
+      paint: { "line-color": "#0091EA", "line-width": lebar(0) },
     });
   }
   tambah({
