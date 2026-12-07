@@ -1,14 +1,14 @@
 # Studi EWS Kota Bima
 
-Dasbor peta statis untuk titik peringatan dini banjir Kota Bima, Nusa Tenggara Barat. Struktur dan tampilannya mengikuti [Studi EWS Sumut](https://github.com/rixaga/studi-ews-sumut), tetapi lebih ringkas: hanya peta, daftar titik, dan cakupan sirene 1 km. Tanpa analisis radio, survei Kobo, atau usulan BPBD.
+Dasbor peta statis peralatan peringatan dini banjir yang sudah terpasang di Kota Bima, Nusa Tenggara Barat. Struktur dan tampilannya mengikuti [Studi EWS Sumut](https://github.com/rixaga/studi-ews-sumut), tetapi lebih ringkas: hanya peta, daftar titik, dan cakupan sirene 1 km. Tanpa analisis radio, survei Kobo, atau usulan BPBD.
 
-Ini bahan studi, bukan siaran langsung dan bukan sistem resmi BNPB, BMKG, atau BPBD.
+Ini bukan siaran langsung: dasbor tidak membaca data sensor atau status sirene, dan bukan sistem resmi BNPB, BMKG, atau BPBD.
 
 Situs: https://rixaga.github.io/studi-ews-bima/
 
-## Titik
+## Peralatan terpasang
 
-Sumber: slide **Resume Finalisasi Survey**. Isinya disalin ke `data/sumber/titik_finalisasi_survei.csv`, satu baris per titik, dengan koordinat teks DMS (LS/BT) apa adanya.
+Peralatan di Kota Bima sudah dipasang, bukan lagi usulan atau titik survei. Lokasinya mengikuti slide **Resume Finalisasi Survey** yang disalin ke `data/sumber/peralatan_terpasang.csv`, satu baris per titik, dengan koordinat teks DMS (LS/BT) apa adanya.
 
 | Unit | Jenis | Jumlah |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Untuk menambah atau mengubah titik, sunting CSV itu lalu jalankan ulang `python 
 
 Batas kelurahan diambil dari `cahyadsn/wilayah_boundaries` (lisensi MIT), berkas `db/kel/52/wilayah_boundaries_kel_52.72.sql`, yang disalin ke `data/sumber/`. Ada 41 kelurahan di 5 kecamatan. `scripts/kelurahan_cahyadsn.py` mengubah SQL itu ke GeoJSON dan membalik urutan koordinat dari `[lintang, bujur]` ke `[bujur, lintang]`. Kecamatan dan batas kota dibentuk dari gabungan kelurahan menurut kode, jadi ketiga tingkat berimpit. Ini bukan batas resmi Kemendagri atau BIG. Poligon kelurahan pesisir ikut menutup sebagian Teluk Bima.
 
-Setiap titik dicocokkan ke poligon kelurahan. Bila kecamatannya berbeda dari tabel survei, titik itu mendapat tanda "cek". Saat ini tidak ada yang berbeda. Lihat `data/QA.md`.
+Setiap titik dicocokkan ke poligon kelurahan. Bila kecamatannya berbeda dari tabel sumber, titik itu mendapat tanda "cek". Saat ini tidak ada yang berbeda. Lihat `data/QA.md`.
 
 ## Cakupan sirene 1 km
 
@@ -49,4 +49,4 @@ Keluaran `public/data/` ikut di-commit. Workflow `.github/workflows/pages.yml` m
 
 - Peta dasar: OpenFreeMap Liberty (bawaan), Esri World Imagery, dan Esri World Imagery dengan label.
 - Indeks Bahaya Banjir BNPB InaRISK (`INDEKS_BAHAYA_BANJIR`), mati sampai dinyalakan.
-- Ikon sirene dan sensor diambil dari studi Sumut (warna hasil survei). Ikon Pusdalops dan penguat komunikasi digambar di kanvas.
+- Ikon sirene dan sensor diambil dari studi Sumut (varian hijau). Ikon Pusdalops dan penguat komunikasi digambar di kanvas.

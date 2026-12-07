@@ -2,7 +2,7 @@
 """Bangun data dasbor Studi EWS Kota Bima dari berkas di data/sumber/.
 
 Masukan
-- data/sumber/titik_finalisasi_survei.csv: salinan tabel "Resume Finalisasi Survey"
+- data/sumber/peralatan_terpasang.csv: peralatan yang sudah terpasang, disalin dari tabel "Resume Finalisasi Survey"
   (koordinat teks DMS, WGS84).
 - data/sumber/kel_52_72_cahyadsn.geojson: 41 poligon kelurahan Kota Bima, dibuat dari
   SQL cahyadsn/wilayah_boundaries (MIT) dengan scripts/kelurahan_cahyadsn.py.
@@ -118,7 +118,7 @@ def main() -> int:
     # --- titik ---
     fitur = []
     catatan_qa = []
-    with (SUMBER / "titik_finalisasi_survei.csv").open(encoding="utf-8") as fh:
+    with (SUMBER / "peralatan_terpasang.csv").open(encoding="utf-8") as fh:
         titik = list(csv.DictReader(fh))
     pusdalops = next(t for t in titik if t["jenis"] == "pengendali")
     pdl_utm = Point(*ke_utm(*dms_ke_desimal(pusdalops["koordinat"])))
@@ -132,7 +132,7 @@ def main() -> int:
             catatan_qa.append(f"{t['id']}: di luar poligon kelurahan; kelurahan terdekat {kel['kelurahan']}.")
         cek = ""
         if kel["kecamatan"].lower() != t["kecamatan"].lower():
-            cek = f"Kecamatan pada tabel survei {t['kecamatan']}, poligon {kel['kecamatan']}."
+            cek = f"Kecamatan pada tabel sumber {t['kecamatan']}, poligon {kel['kecamatan']}."
             catatan_qa.append(f"{t['id']}: {cek}")
         props = {
             "id": t["id"],
@@ -200,7 +200,7 @@ def main() -> int:
     total_penduduk = sum(penduduk.values()) if ada_penduduk else None
 
     # --- tulis ---
-    simpan(OUT / "titik.geojson", {"type": "FeatureCollection", "crs_catatan": "WGS84 (EPSG:4326), dari teks DMS tabel Resume Finalisasi Survey.", "features": fitur})
+    simpan(OUT / "titik.geojson", {"type": "FeatureCollection", "crs_catatan": "WGS84 (EPSG:4326), dari teks DMS tabel peralatan terpasang (Resume Finalisasi Survey).", "features": fitur})
     simpan(OUT / "sirine_buffer_1km.geojson", {"type": "FeatureCollection", "features": buffer_fitur})
     simpan(OUT / "cakupan_sirine.json", {
         "metode": "Radius 1 km di UTM 50S. Penduduk kelurahan dianggap rata di poligonnya (porsi luas). Total gabungan memakai union radius.",
@@ -229,7 +229,7 @@ def main() -> int:
           f"- Penduduk kelurahan terisi: {len(penduduk)} dari {len(kelurahan)}.",
           f"- Radius sirine 1 km: {kel_tercakup} kelurahan tersentuh, luas gabungan di dalam poligon kelurahan {luas_gabungan / 1e6:.2f} km².",
           "", "## Catatan titik", ""]
-    qa += [f"- {c}" for c in catatan_qa] or ["- Semua titik berada di kecamatan yang sama dengan tabel survei."]
+    qa += [f"- {c}" for c in catatan_qa] or ["- Semua titik berada di kecamatan yang sama dengan tabel sumber."]
     (ROOT / "data" / "QA.md").write_text("\n".join(qa) + "\n", encoding="utf-8")
     print("\n".join(qa))
     return 0

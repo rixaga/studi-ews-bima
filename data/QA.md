@@ -7,4 +7,4 @@
 
 ## Catatan titik
 
-- Semua titik berada di kecamatan yang sama dengan tabel survei.
+- Semua titik berada di kecamatan yang sama dengan tabel sumber.

@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "crs_catatan": "WGS84 (EPSG:4326), dari teks DMS tabel Resume Finalisasi Survey.",
+ "crs_catatan": "WGS84 (EPSG:4326), dari teks DMS tabel peralatan terpasang (Resume Finalisasi Survey).",
  "features": [
   {
    "type": "Feature",
