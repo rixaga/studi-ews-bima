@@ -107,6 +107,25 @@
                   <ul class="kelas"><li><i class="garis garis-desa"></i> 41 kelurahan, cahyadsn/wilayah_boundaries (MIT)</li></ul>
                 </section>
                 <section>
+                  <p class="label-grup">Banjir 2016 &amp; aliran</p>
+                  <label class="switch"><input id="tog-sungai" type="checkbox" checked /> Sungai (peta inundasi 2016)</label>
+                  <ul class="kelas"><li><i class="garis garis-sungai"></i> Diambil dari peta JPEG; di pusat kota tertutup genangan</li></ul>
+                  <label class="switch"><input id="tog-genangan" type="checkbox" /> Genangan banjir Desember 2016</label>
+                  <ul class="kelas" id="genangan-legenda" hidden>
+                    <li><i class="kotak-isi" style="background:#FFE082"></i> &lt; 25 cm</li>
+                    <li><i class="kotak-isi" style="background:#FFB74D"></i> 25–75 cm</li>
+                    <li><i class="kotak-isi" style="background:#E57373"></i> &gt; 75 cm</li>
+                  </ul>
+                  <p class="hint">Pemkot Bima &amp; Oxfam, didukung DFAT Australia. Kelas kedalaman disimpulkan dari legenda peta, belum dikonfirmasi.</p>
+                  <label class="switch"><input id="tog-jalur" type="checkbox" /> Perkiraan jalur aliran dari sensor TMA</label>
+                  <ul class="kelas" id="jalur-legenda" hidden>
+                    <li><i class="garis" style="border-top:3px solid #6A1B9A"></i> Dari Sensor Jatibaru (Dam Lela)</li>
+                    <li><i class="garis" style="border-top:3px solid #00838F"></i> Dari Sensor Kumbe</li>
+                    <li><i class="garis" style="border-top:3px solid #2E7D32"></i> Dari Sensor Nungga</li>
+                  </ul>
+                  <p class="hint">Perkiraan dari pola genangan 2016 sampai Teluk Bima, bukan model DEM. Klik garis untuk rinciannya.</p>
+                </section>
+                <section>
                   <p class="label-grup">Bahaya</p>
                   <label class="switch"><input id="tog-bahaya" type="checkbox" /> Indeks Bahaya Banjir (BNPB InaRISK)</label>
                   <div id="bahaya-detail" class="layer-detail" hidden>
@@ -169,6 +188,18 @@
                   <td id="info-penduduk">Belum ada</td>
                   <td>—</td>
                   <td>Diisi pada <code>data/penduduk_kelurahan.csv</code>. Penduduk tercover = penduduk kelurahan × porsi luas kelurahan di dalam radius 1 km; total gabungan memakai union radius. Pendekatan luas, bukan pembobotan InaRISK.</td>
+                </tr>
+                <tr>
+                  <td>Genangan banjir Desember 2016</td>
+                  <td>Pemerintah Kota Bima &amp; Oxfam, didukung DFAT Australia</td>
+                  <td>Tidak tercantum</td>
+                  <td>Shapefile <code>Inundasi2016</code> (UTM 50S), 445 poligon, ±2.089 ha. Hasil deliniasi survei lapangan dan simulasi kedalaman banjir 2016. GRIDCODE 1/2/3 dibaca sebagai &lt; 25 cm, 25–75 cm, &gt; 75 cm (disimpulkan dari legenda peta).</td>
+                </tr>
+                <tr>
+                  <td>Sungai dan perkiraan jalur aliran</td>
+                  <td>Turunan dari peta inundasi 2016</td>
+                  <td>—</td>
+                  <td>Garis sungai diambil dari warna biru peta JPEG yang ditempatkan ke UTM dengan mencocokkan genangan. Jalur aliran = jalur terpendek di dalam genangan 2016 dari tiap sensor TMA sampai Teluk Bima. Perkiraan, bukan model hidrologi; batas DAS menunggu DEM. Skrip: <code>scripts/aliran_2016.py</code>.</td>
                 </tr>
                 <tr>
                   <td>Indeks Bahaya Banjir</td>

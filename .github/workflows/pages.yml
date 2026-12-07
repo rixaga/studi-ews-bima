@@ -28,6 +28,7 @@ jobs:
         run: |
           python scripts/kelurahan_cahyadsn.py
           python scripts/build_data.py
+          python scripts/aliran_2016.py
           git diff --exit-code -- public/data data/QA.md
 
   build:

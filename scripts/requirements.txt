@@ -1,2 +1,5 @@
 shapely>=2.0
 pyproj>=3.6
+pyshp>=2.3
+numpy>=1.26
+pillow>=10

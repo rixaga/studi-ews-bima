@@ -160,13 +160,16 @@ function keImageData(sumber: HTMLCanvasElement | HTMLImageElement): ImageData {
 
 // ---------- data ----------
 
-const [titik, buffer, cakupan, kota, kecamatan, kelurahan] = await Promise.all([
+const [titik, buffer, cakupan, kota, kecamatan, kelurahan, genangan, sungai, jalur] = await Promise.all([
   ambil<GeoJSON.FeatureCollection<GeoJSON.Point, TitikProps>>("data/titik.geojson"),
   ambil<GeoJSON.FeatureCollection>("data/sirine_buffer_1km.geojson"),
   ambil<Cakupan>("data/cakupan_sirine.json"),
   ambil<GeoJSON.FeatureCollection>("data/wilayah/kota.geojson"),
   ambil<GeoJSON.FeatureCollection>("data/wilayah/kecamatan.geojson"),
   ambil<GeoJSON.FeatureCollection>("data/wilayah/kelurahan.geojson"),
+  ambil<GeoJSON.FeatureCollection>("data/genangan_2016.geojson"),
+  ambil<GeoJSON.FeatureCollection>("data/sungai_peta_2016.geojson"),
+  ambil<GeoJSON.FeatureCollection>("data/jalur_aliran_perkiraan.geojson"),
 ]).catch((e: unknown) => {
   const b = $("load-error");
   b.hidden = false;
@@ -246,9 +249,26 @@ function pasangLapisan(): void {
   map.addSource("kecamatan", { type: "geojson", data: kecamatan });
   map.addSource("kelurahan", { type: "geojson", data: kelurahan });
   map.addSource("buffer", { type: "geojson", data: buffer });
+  map.addSource("genangan", { type: "geojson", data: genangan, attribution: "Genangan 2016 © Pemkot Bima & Oxfam (DFAT)" });
+  map.addSource("sungai", { type: "geojson", data: sungai });
+  map.addSource("jalur", { type: "geojson", data: jalur });
   map.addSource("titik", { type: "geojson", data: titik, promoteId: "id" });
 
   tambah({ id: "ews-bahaya", type: "raster", source: "inarisk", layout: { visibility: "none" }, paint: { "raster-opacity": 0.7 } });
+  tambah({
+    id: "ews-genangan",
+    type: "fill",
+    source: "genangan",
+    layout: { visibility: "none" },
+    paint: { "fill-color": ["match", ["get", "kelas"], 1, "#FFE082", 2, "#FFB74D", "#E57373"], "fill-opacity": 0.6 },
+  });
+  tambah({
+    id: "ews-sungai",
+    type: "line",
+    source: "sungai",
+    layout: { "line-cap": "round", "line-join": "round" },
+    paint: { "line-color": "#00B0FF", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.4, 15, 3] },
+  });
   tambah({
     id: "ews-kel-selubung",
     type: "line",
@@ -292,6 +312,24 @@ function pasangLapisan(): void {
     maxzoom: 12.5,
     layout: { "text-field": ["upcase", ["get", "kecamatan"]], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-letter-spacing": 0.08 },
     paint: { "text-color": "#37474F", "text-halo-color": "#fff", "text-halo-width": 1.6 },
+  });
+  tambah({
+    id: "ews-jalur-selubung",
+    type: "line",
+    source: "jalur",
+    layout: { visibility: "none", "line-cap": "round", "line-join": "round" },
+    paint: { "line-color": "#fff", "line-width": 7, "line-opacity": 0.8 },
+  });
+  tambah({
+    id: "ews-jalur",
+    type: "line",
+    source: "jalur",
+    layout: { visibility: "none", "line-cap": "round", "line-join": "round" },
+    paint: {
+      "line-color": ["match", ["get", "id"], "SNS-01", "#6A1B9A", "SNS-02", "#00838F", "#2E7D32"],
+      "line-width": 4,
+      "line-dasharray": [2, 1.2],
+    },
   });
   tambah({ id: "ews-radius-isi", type: "fill", source: "buffer", paint: { "fill-color": "#00E676", "fill-opacity": 0.08 } });
   tambah({ id: "ews-radius", type: "line", source: "buffer", paint: { "line-color": "#00C853", "line-width": 2, "line-dasharray": [3, 2] } });
@@ -367,6 +405,10 @@ function isiPopup(p: TitikProps): string {
     ["Desimal", `${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}`],
   ];
   if (p.jenis !== "pengendali") baris.push(["Jarak lurus ke Pusdalops", `${angka(p.jarak_pusdalops_km, 2)} km`]);
+  if (p.jenis === "sensor") {
+    const j = jalur.features.find((f) => f.properties?.id === p.id)?.properties;
+    if (j) baris.push(["Perkiraan hilir (pola genangan 2016)", `${j.kelurahan_dilalui}; sirene dekat: ${j.sirene_dekat}`]);
+  }
   if (p.jenis === "sirine") {
     const c = cakupan.sirine.find((s) => s.id === p.id);
     if (c) {
@@ -470,6 +512,33 @@ function sambungKontrol(): void {
   tampil("tog-label", ["ews-titik-label"]);
   tampil("tog-kec", ["ews-kec", "ews-kec-label"]);
   tampil("tog-kel", ["ews-kel", "ews-kel-label"]);
+  tampil("tog-sungai", ["ews-sungai"]);
+  const legenda = (input: string, lapisan: string[], legendaId: string) => {
+    const el = $<HTMLInputElement>(input);
+    el.addEventListener("change", () => {
+      for (const id of lapisan) map.setLayoutProperty(id, "visibility", el.checked ? "visible" : "none");
+      $(legendaId).hidden = !el.checked;
+    });
+  };
+  legenda("tog-genangan", ["ews-genangan"], "genangan-legenda");
+  legenda("tog-jalur", ["ews-jalur", "ews-jalur-selubung"], "jalur-legenda");
+  map.on("click", "ews-jalur", (e) => {
+    const p = e.features?.[0]?.properties as Record<string, string> | undefined;
+    if (!p) return;
+    popup?.remove();
+    popup = new maplibregl.Popup({ maxWidth: "340px" })
+      .setLngLat(e.lngLat)
+      .setHTML(
+        `<h3>Perkiraan jalur dari ${esc(p.sensor)}</h3><table>
+        <tr><th>Panjang</th><td>±${esc(p.panjang_km)} km sampai Teluk Bima</td></tr>
+        <tr><th>Kelurahan dilalui</th><td>${esc(p.kelurahan_dilalui)}</td></tr>
+        <tr><th>Sirene dekat jalur</th><td>${esc(p.sirene_dekat)}</td></tr></table>
+        <p class="popup-catatan">${esc(p.catatan)}</p>`,
+      )
+      .addTo(map);
+  });
+  map.on("mouseenter", "ews-jalur", () => (map.getCanvas().style.cursor = "pointer"));
+  map.on("mouseleave", "ews-jalur", () => (map.getCanvas().style.cursor = ""));
   const bahaya = $<HTMLInputElement>("tog-bahaya");
   bahaya.addEventListener("change", () => {
     map.setLayoutProperty("ews-bahaya", "visibility", bahaya.checked ? "visible" : "none");
