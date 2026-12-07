@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studi EWS Kota Bima</title>
+    <meta
+      name="description"
+      content="Dasbor statis titik sirine, sensor tinggi muka air, penguat komunikasi, dan Pusdalops untuk peringatan dini banjir Kota Bima. Bukan siaran langsung."
+    />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="v3-app" id="app">
+      <button type="button" class="v3-menu" id="menu-btn" aria-expanded="false" aria-controls="sidebar">Menu</button>
+      <aside class="v3-sidebar" id="sidebar" aria-label="Panel studi">
+        <div class="v3-merek">
+          <span class="v3-tanda" aria-hidden="true">ES</span>
+          <span>
+            <strong>Studi EWS</strong>
+            <small>Kota Bima, NTB</small>
+          </span>
+        </div>
+        <section class="panel-blok">
+          <div class="v3-kartu-kepala">
+            <h2>Ringkasan</h2>
+          </div>
+          <div class="angka-grid">
+            <div><p class="v3-angka v3-angka-kecil" id="n-sirine">—</p><p class="v3-angka-catatan">Sirene (diseminasi)</p></div>
+            <div><p class="v3-angka v3-angka-kecil" id="n-sensor">—</p><p class="v3-angka-catatan">Sensor TMA (pemantauan)</p></div>
+            <div><p class="v3-angka v3-angka-kecil" id="n-penguat">—</p><p class="v3-angka-catatan">Penguat komunikasi</p></div>
+            <div><p class="v3-angka v3-angka-kecil" id="n-pengendali">—</p><p class="v3-angka-catatan">Unit pengendali</p></div>
+            <div><p class="v3-angka v3-angka-kecil" id="n-kel">—</p><p class="v3-angka-catatan">Kelurahan dalam radius 1 km</p></div>
+            <div><p class="v3-angka v3-angka-kecil" id="n-pop">—</p><p class="v3-angka-catatan">Penduduk tercover, dibulatkan</p></div>
+          </div>
+          <p class="hint" id="ringkas-catatan"></p>
+        </section>
+        <section class="panel-blok">
+          <div class="v3-kartu-kepala">
+            <h2>Cakupan sirene 1 km</h2>
+          </div>
+          <div id="cakupan-list"></div>
+          <p class="hint" id="cakupan-metode"></p>
+        </section>
+        <div class="v3-kaki">
+          <p>
+            Data statis untuk studi penempatan. Bukan siaran langsung, bukan produk resmi BNPB, BMKG, atau BPBD.
+            Tampilan mengikuti dasbor Studi EWS Sumut.
+          </p>
+          <p>Peta dasar OpenFreeMap © OpenMapTiles © OpenStreetMap contributors.</p>
+        </div>
+      </aside>
+      <button type="button" class="v3-scrim" id="scrim" hidden aria-label="Tutup menu"></button>
+      <div class="v3-kolom">
+        <header class="v3-judul-bar">
+          <div>
+            <h1>Studi EWS Kota Bima</h1>
+            <p>Titik hasil finalisasi survei: Pusdalops, sirene, sensor tinggi muka air, dan penguat komunikasi. Angka penduduk dibulatkan untuk tampilan.</p>
+          </div>
+          <div class="tab-peta" role="tablist" aria-label="Tampilan utama">
+            <button type="button" id="tab-peta" role="tab" aria-selected="true" aria-controls="panel-peta">Peta</button>
+            <button type="button" id="tab-info" role="tab" aria-selected="false" aria-controls="panel-info">Info</button>
+          </div>
+        </header>
+        <p id="load-error" class="banner" hidden></p>
+        <div id="panel-peta" role="tabpanel">
+          <section class="v3-kartu v3-peta-kartu">
+            <div id="map" role="region" aria-label="Peta Kota Bima"></div>
+            <label class="peta-dasar">
+              <span class="sr-only">Peta dasar</span>
+              <select id="peta-dasar">
+                <option value="jalan">Peta jalan</option>
+                <option value="satelit">Satelit</option>
+                <option value="satelit-label">Satelit + label</option>
+              </select>
+            </label>
+            <div class="lapisan-peta" id="lapisan-peta">
+              <button type="button" id="lapisan-tombol" class="lapisan-tombol" aria-expanded="true" aria-controls="lapisan-isi">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path fill="currentColor" d="M12 3 3 8l9 5 9-5-9-5Zm0 8.2L5.2 8 12 4.2 18.8 8 12 11.2ZM3 12l9 5 9-5v2l-9 5-9-5v-2Zm0 4 9 5 9-5v2l-9 5-9-5v-2Z"/>
+                </svg>
+                <span class="sr-only">Lapisan</span>
+              </button>
+              <div id="lapisan-isi" class="lapisan-isi">
+                <section>
+                  <p class="label-grup">Titik finalisasi survei</p>
+                  <label class="switch"><input id="tog-pengendali" type="checkbox" checked /> <span class="ikon-legenda" data-ikon="pengendali"></span> Unit pengendali (Pusdalops)</label>
+                  <label class="switch"><input id="tog-sirine" type="checkbox" checked /> <span class="ikon-legenda" data-ikon="sirine"></span> Sirene (diseminasi)</label>
+                  <label class="switch"><input id="tog-radius" type="checkbox" checked /> <i class="garis garis-radius"></i> Radius sirene 1 km</label>
+                  <label class="switch"><input id="tog-sensor" type="checkbox" checked /> <span class="ikon-legenda" data-ikon="sensor"></span> Sensor TMA (pemantauan)</label>
+                  <label class="switch"><input id="tog-penguat" type="checkbox" checked /> <span class="ikon-legenda" data-ikon="penguat"></span> Penguat komunikasi</label>
+                  <label class="switch"><input id="tog-label" type="checkbox" checked /> Nama titik</label>
+                </section>
+                <section>
+                  <p class="label-grup">Batas wilayah</p>
+                  <p class="tetap">Batas Kota Bima</p>
+                  <ul class="kelas"><li><i class="garis garis-kab"></i> Kota, hitam tebal, gabungan poligon kelurahan</li></ul>
+                  <label class="switch"><input id="tog-kec" type="checkbox" checked /> Batas kecamatan</label>
+                  <ul class="kelas"><li><i class="garis garis-kec"></i> 5 kecamatan, gabungan poligon kelurahan</li></ul>
+                  <label class="switch"><input id="tog-kel" type="checkbox" checked /> Batas kelurahan</label>
+                  <ul class="kelas"><li><i class="garis garis-desa"></i> 41 kelurahan, cahyadsn/wilayah_boundaries (MIT)</li></ul>
+                </section>
+                <section>
+                  <p class="label-grup">Bahaya</p>
+                  <label class="switch"><input id="tog-bahaya" type="checkbox" /> Indeks Bahaya Banjir (BNPB InaRISK)</label>
+                  <div id="bahaya-detail" class="layer-detail" hidden>
+                    <label class="field">Opasitas <input id="bahaya-opacity" type="range" min="0" max="100" value="70" /></label>
+                    <p class="hint">Petak gambar langsung dari layanan InaRISK. Bila layanan tidak menjawab, lapisan kosong.</p>
+                  </div>
+                </section>
+              </div>
+            </div>
+            <div id="map-status" class="map-status" hidden></div>
+          </section>
+          <section class="v3-kartu tabel-kartu" aria-labelledby="judul-tabel">
+            <div class="tabel-alat">
+              <div>
+                <h2 id="judul-tabel">Daftar titik</h2>
+                <p id="tabel-meta" class="hint"></p>
+              </div>
+              <label class="field cari">
+                Cari
+                <input id="tabel-cari" type="search" placeholder="Nama, kecamatan, kelurahan, lokasi…" />
+              </label>
+            </div>
+            <div class="tabel-bungkus">
+              <table id="tabel-titik">
+                <thead>
+                  <tr id="tabel-kepala"></tr>
+                </thead>
+                <tbody id="tabel-isi"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <section id="panel-info" class="v3-kartu info-kartu" role="tabpanel" hidden aria-labelledby="tab-info">
+          <div class="info-kepala">
+            <div>
+              <h2>Sumber data</h2>
+              <p class="hint">Hanya sumber yang dipakai dasbor ini.</p>
+            </div>
+          </div>
+          <div class="tabel-bungkus">
+            <table class="info-tabel">
+              <thead>
+                <tr><th>Nama</th><th>Penerbit</th><th>Lisensi</th><th>Catatan</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Titik finalisasi survei</td>
+                  <td>Slide "Resume Finalisasi Survey"</td>
+                  <td>—</td>
+                  <td>11 titik: 1 Pusdalops BPBD Bima, 4 sirene, 3 sensor TMA, 3 penguat komunikasi. Koordinat teks DMS (LS/BT) disalin ke <code>data/sumber/titik_finalisasi_survei.csv</code> lalu diubah ke derajat desimal WGS84.</td>
+                </tr>
+                <tr>
+                  <td>Batas kelurahan dan kecamatan</td>
+                  <td>cahyadsn/wilayah_boundaries (GitHub)</td>
+                  <td>MIT</td>
+                  <td>Berkas <code>db/kel/52/wilayah_boundaries_kel_52.72.sql</code>, 41 kelurahan. Kecamatan dan batas kota adalah gabungan kelurahan menurut kode. Poligon pesisir ikut menutup sebagian Teluk Bima. Bukan batas resmi Kemendagri/BIG.</td>
+                </tr>
+                <tr>
+                  <td>Penduduk per kelurahan</td>
+                  <td id="info-penduduk">Belum ada</td>
+                  <td>—</td>
+                  <td>Diisi pada <code>data/penduduk_kelurahan.csv</code>. Penduduk tercover = penduduk kelurahan × porsi luas kelurahan di dalam radius 1 km; total gabungan memakai union radius. Pendekatan luas, bukan pembobotan InaRISK.</td>
+                </tr>
+                <tr>
+                  <td>Indeks Bahaya Banjir</td>
+                  <td>BNPB InaRISK</td>
+                  <td>Tidak tercantum</td>
+                  <td>ImageServer <code>INDEKS_BAHAYA_BANJIR</code>, ditampilkan apa adanya.</td>
+                </tr>
+                <tr>
+                  <td>Peta dasar</td>
+                  <td>OpenFreeMap, Esri World Imagery</td>
+                  <td>ODbL / ketentuan Esri</td>
+                  <td>© OpenMapTiles © OpenStreetMap contributors. Citra: Esri, Maxar, Earthstar Geographics.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

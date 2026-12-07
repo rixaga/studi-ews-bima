@@ -1,0 +1,9 @@
+.ikon-legenda { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; vertical-align: middle; }
+.ikon-legenda img { max-width: 20px; max-height: 20px; }
+.switch .garis { vertical-align: middle; }
+.cakupan-baris { border-top: 1px solid var(--v3-garis); padding: 6px 0; }
+.cakupan-baris summary { cursor: pointer; display: flex; flex-direction: column; gap: 1px; }
+.cakupan-baris summary span { color: var(--v3-samar); font-size: 12px; }
+.cakupan-baris p { margin: 4px 0 0; }
+#tabel-titik tbody tr.terpilih { background: #ede7f6; }
+#tabel-titik td.num { text-align: right; font-variant-numeric: tabular-nums; }

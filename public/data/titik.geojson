@@ -1,0 +1,300 @@
+{
+ "type": "FeatureCollection",
+ "crs_catatan": "WGS84 (EPSG:4326), dari teks DMS tabel Resume Finalisasi Survey.",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "PDL-01",
+   "properties": {
+    "id": "PDL-01",
+    "kelompok": "A",
+    "jenis": "pengendali",
+    "nama": "Pusdalops BPBD Bima",
+    "kecamatan": "Raba",
+    "kelurahan_poligon": "Penaraga",
+    "kecamatan_poligon": "Raba",
+    "lokasi": "Jl. Gajah Mada No. 51, Kelurahan Penaraga, Kecamatan Raba, Kota Bima",
+    "koordinat_dms": "8°27'55.15\"S 118°45'48.79\"E",
+    "lon": 118.7635528,
+    "lat": -8.4653194,
+    "jarak_pusdalops_km": 0.0,
+    "cek_wilayah": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.7635528,
+     -8.4653194
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SRN-01",
+   "properties": {
+    "id": "SRN-01",
+    "kelompok": "B",
+    "jenis": "sirine",
+    "nama": "Sirene Pane",
+    "kecamatan": "Rasanae Barat",
+    "kelurahan_poligon": "Nae",
+    "kecamatan_poligon": "Rasanae Barat",
+    "lokasi": "Halaman Kantor DPMPTSP",
+    "koordinat_dms": "8°27'13.91\"S 118°44'05.27\"E",
+    "lon": 118.7347972,
+    "lat": -8.4538639,
+    "jarak_pusdalops_km": 3.41,
+    "cek_wilayah": "",
+    "jumlah_kelurahan_1km": 11,
+    "penduduk_tercover": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.7347972,
+     -8.4538639
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SRN-02",
+   "properties": {
+    "id": "SRN-02",
+    "kelompok": "B",
+    "jenis": "sirine",
+    "nama": "Sirene Paruga",
+    "kecamatan": "Rasanae Barat",
+    "kelurahan_poligon": "Dara",
+    "kecamatan_poligon": "Rasanae Barat",
+    "lokasi": "Halaman Masjid Sultan Muhammad Salahudin Bima",
+    "koordinat_dms": "8°27'19.274\"S 118°43'36.13\"E",
+    "lon": 118.7267028,
+    "lat": -8.4553539,
+    "jarak_pusdalops_km": 4.21,
+    "cek_wilayah": "",
+    "jumlah_kelurahan_1km": 11,
+    "penduduk_tercover": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.7267028,
+     -8.4553539
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SRN-03",
+   "properties": {
+    "id": "SRN-03",
+    "kelompok": "B",
+    "jenis": "sirine",
+    "nama": "Sirene Jatiwangi",
+    "kecamatan": "Asakota",
+    "kelurahan_poligon": "Ule",
+    "kecamatan_poligon": "Asakota",
+    "lokasi": "Halaman Kantor IFK Kota Bima",
+    "koordinat_dms": "8°26'45.015\"S 118°43'46.013\"E",
+    "lon": 118.7294481,
+    "lat": -8.4458375,
+    "jarak_pusdalops_km": 4.33,
+    "cek_wilayah": "",
+    "jumlah_kelurahan_1km": 8,
+    "penduduk_tercover": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.7294481,
+     -8.4458375
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SRN-04",
+   "properties": {
+    "id": "SRN-04",
+    "kelompok": "B",
+    "jenis": "sirine",
+    "nama": "Sirene Penatoi",
+    "kecamatan": "Mpunda",
+    "kelurahan_poligon": "Penatoi",
+    "kecamatan_poligon": "Mpunda",
+    "lokasi": "SDN 10 Kota Bima",
+    "koordinat_dms": "8°27'50.06\"S 118°45'10.37\"E",
+    "lon": 118.7528806,
+    "lat": -8.4639056,
+    "jarak_pusdalops_km": 1.19,
+    "cek_wilayah": "",
+    "jumlah_kelurahan_1km": 12,
+    "penduduk_tercover": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.7528806,
+     -8.4639056
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SNS-01",
+   "properties": {
+    "id": "SNS-01",
+    "kelompok": "C",
+    "jenis": "sensor",
+    "nama": "Sensor TMA Jatibaru",
+    "kecamatan": "Asakota",
+    "kelurahan_poligon": "Jatibaru",
+    "kecamatan_poligon": "Asakota",
+    "lokasi": "Dam Lela",
+    "koordinat_dms": "8°26'24.437\"S 118°45'6.826\"E",
+    "lon": 118.7518961,
+    "lat": -8.4401214,
+    "jarak_pusdalops_km": 3.07,
+    "cek_wilayah": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.7518961,
+     -8.4401214
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SNS-02",
+   "properties": {
+    "id": "SNS-02",
+    "kelompok": "C",
+    "jenis": "sensor",
+    "nama": "Sensor TMA Kumbe",
+    "kecamatan": "Rasanae Timur",
+    "kelurahan_poligon": "Kumbe",
+    "kecamatan_poligon": "Rasanae Timur",
+    "lokasi": "Lapangan Sepak Bola Kumbe",
+    "koordinat_dms": "8°29'17.059\"S 118°46'10.985\"E",
+    "lon": 118.7697181,
+    "lat": -8.4880719,
+    "jarak_pusdalops_km": 2.61,
+    "cek_wilayah": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.7697181,
+     -8.4880719
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "SNS-03",
+   "properties": {
+    "id": "SNS-03",
+    "kelompok": "C",
+    "jenis": "sensor",
+    "nama": "Sensor TMA Nungga",
+    "kecamatan": "Rasanae Timur",
+    "kelurahan_poligon": "Nungga",
+    "kecamatan_poligon": "Rasanae Timur",
+    "lokasi": "Dam Nungga",
+    "koordinat_dms": "8°28'44.49\"S 118°47'45.50\"E",
+    "lon": 118.7959722,
+    "lat": -8.479025,
+    "jarak_pusdalops_km": 3.88,
+    "cek_wilayah": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.7959722,
+     -8.479025
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "RPT-01",
+   "properties": {
+    "id": "RPT-01",
+    "kelompok": "D",
+    "jenis": "penguat",
+    "nama": "Jatibaru",
+    "kecamatan": "Asakota",
+    "kelurahan_poligon": "Jatibaru",
+    "kecamatan_poligon": "Asakota",
+    "lokasi": "Puskesmas Jatibaru",
+    "koordinat_dms": "8°26'20.11\"S 118°45'16.51\"E",
+    "lon": 118.7545861,
+    "lat": -8.4389194,
+    "jarak_pusdalops_km": 3.08,
+    "cek_wilayah": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.7545861,
+     -8.4389194
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "RPT-02",
+   "properties": {
+    "id": "RPT-02",
+    "kelompok": "D",
+    "jenis": "penguat",
+    "nama": "Kumbe",
+    "kecamatan": "Rasanae Timur",
+    "kelurahan_poligon": "Kumbe",
+    "kecamatan_poligon": "Rasanae Timur",
+    "lokasi": "Puskesmas Kumbe",
+    "koordinat_dms": "8°29'14.37\"S 118°46'13.69\"E",
+    "lon": 118.7704694,
+    "lat": -8.487325,
+    "jarak_pusdalops_km": 2.55,
+    "cek_wilayah": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.7704694,
+     -8.487325
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "RPT-03",
+   "properties": {
+    "id": "RPT-03",
+    "kelompok": "D",
+    "jenis": "penguat",
+    "nama": "Nungga",
+    "kecamatan": "Rasanae Timur",
+    "kelurahan_poligon": "Nungga",
+    "kecamatan_poligon": "Rasanae Timur",
+    "lokasi": "Puskesmas Pembantu Nungga",
+    "koordinat_dms": "8°28'55.30\"S 118°47'40.32\"E",
+    "lon": 118.7945333,
+    "lat": -8.4820278,
+    "jarak_pusdalops_km": 3.88,
+    "cek_wilayah": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.7945333,
+     -8.4820278
+    ]
+   }
+  }
+ ]
+}

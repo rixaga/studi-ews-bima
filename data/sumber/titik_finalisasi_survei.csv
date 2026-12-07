@@ -1,0 +1,12 @@
+id,kelompok,jenis,nama,kecamatan,lokasi,koordinat
+PDL-01,A,pengendali,Pusdalops BPBD Bima,Raba,"Jl. Gajah Mada No. 51, Kelurahan Penaraga, Kecamatan Raba, Kota Bima","8°27'55.15""S 118°45'48.79""E"
+SRN-01,B,sirine,Sirene Pane,Rasanae Barat,Halaman Kantor DPMPTSP,"8°27'13.91""S 118°44'05.27""E"
+SRN-02,B,sirine,Sirene Paruga,Rasanae Barat,Halaman Masjid Sultan Muhammad Salahudin Bima,"8°27'19.274""S 118°43'36.13""E"
+SRN-03,B,sirine,Sirene Jatiwangi,Asakota,Halaman Kantor IFK Kota Bima,"8°26'45.015""S 118°43'46.013""E"
+SRN-04,B,sirine,Sirene Penatoi,Mpunda,SDN 10 Kota Bima,"8°27'50.06""S 118°45'10.37""E"
+SNS-01,C,sensor,Sensor TMA Jatibaru,Asakota,Dam Lela,"8°26'24.437""S 118°45'6.826""E"
+SNS-02,C,sensor,Sensor TMA Kumbe,Rasanae Timur,Lapangan Sepak Bola Kumbe,"8°29'17.059""S 118°46'10.985""E"
+SNS-03,C,sensor,Sensor TMA Nungga,Rasanae Timur,Dam Nungga,"8°28'44.49""S 118°47'45.50""E"
+RPT-01,D,penguat,Jatibaru,Asakota,Puskesmas Jatibaru,"8°26'20.11""S 118°45'16.51""E"
+RPT-02,D,penguat,Kumbe,Rasanae Timur,Puskesmas Kumbe,"8°29'14.37""S 118°46'13.69""E"
+RPT-03,D,penguat,Nungga,Rasanae Timur,Puskesmas Pembantu Nungga,"8°28'55.30""S 118°47'40.32""E"

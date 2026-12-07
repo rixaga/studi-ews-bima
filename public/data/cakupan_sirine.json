@@ -1,0 +1,422 @@
+{
+ "metode": "Radius 1 km di UTM 50S. Penduduk kelurahan dianggap rata di poligonnya (porsi luas). Total gabungan memakai union radius.",
+ "ada_penduduk": false,
+ "sumber_penduduk": [],
+ "total_gabungan": null,
+ "total_penduduk_kota": null,
+ "luas_gabungan_km2": 9.638,
+ "kelurahan_tercakup": 23,
+ "jumlah_kelurahan": 41,
+ "sirine": [
+  {
+   "id": "SRN-01",
+   "nama": "Sirene Pane",
+   "luas_wilayah_km2": 3.138,
+   "penduduk_tercover": null,
+   "kelurahan": [
+    {
+     "kode": "52.72.03.1002",
+     "kelurahan": "Jatiwangi",
+     "kecamatan": "Asakota",
+     "luas_irisan_km2": 0.807,
+     "porsi_kelurahan": 0.1013,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.05.1001",
+     "kelurahan": "Monggonao",
+     "kecamatan": "Mpunda",
+     "luas_irisan_km2": 0.441,
+     "porsi_kelurahan": 0.6887,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.05.1009",
+     "kelurahan": "Manggemaci",
+     "kecamatan": "Mpunda",
+     "luas_irisan_km2": 0.384,
+     "porsi_kelurahan": 0.6881,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1003",
+     "kelurahan": "Sarae",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.349,
+     "porsi_kelurahan": 0.6887,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1002",
+     "kelurahan": "Nae",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.279,
+     "porsi_kelurahan": 1.0,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1001",
+     "kelurahan": "Paruga",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.265,
+     "porsi_kelurahan": 0.0508,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1013",
+     "kelurahan": "Pane",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.242,
+     "porsi_kelurahan": 1.0,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.05.1003",
+     "kelurahan": "Santi",
+     "kecamatan": "Mpunda",
+     "luas_irisan_km2": 0.192,
+     "porsi_kelurahan": 0.3031,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1014",
+     "kelurahan": "Dara",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.163,
+     "porsi_kelurahan": 0.1957,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.03.1006",
+     "kelurahan": "Ule",
+     "kecamatan": "Asakota",
+     "luas_irisan_km2": 0.02,
+     "porsi_kelurahan": 0.002,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.03.1001",
+     "kelurahan": "Melayu",
+     "kecamatan": "Asakota",
+     "luas_irisan_km2": 0.002,
+     "porsi_kelurahan": 0.0028,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    }
+   ]
+  },
+  {
+   "id": "SRN-02",
+   "nama": "Sirene Paruga",
+   "luas_wilayah_km2": 3.138,
+   "penduduk_tercover": null,
+   "kelurahan": [
+    {
+     "kode": "52.72.01.1001",
+     "kelurahan": "Paruga",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 1.075,
+     "porsi_kelurahan": 0.2059,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1003",
+     "kelurahan": "Sarae",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.505,
+     "porsi_kelurahan": 0.9963,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1014",
+     "kelurahan": "Dara",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.483,
+     "porsi_kelurahan": 0.5792,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1004",
+     "kelurahan": "Tanjung",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.303,
+     "porsi_kelurahan": 0.5518,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1002",
+     "kelurahan": "Nae",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.277,
+     "porsi_kelurahan": 0.9942,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.05.1009",
+     "kelurahan": "Manggemaci",
+     "kecamatan": "Mpunda",
+     "luas_irisan_km2": 0.174,
+     "porsi_kelurahan": 0.3116,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.03.1001",
+     "kelurahan": "Melayu",
+     "kecamatan": "Asakota",
+     "luas_irisan_km2": 0.151,
+     "porsi_kelurahan": 0.2442,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1013",
+     "kelurahan": "Pane",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.108,
+     "porsi_kelurahan": 0.4466,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.03.1002",
+     "kelurahan": "Jatiwangi",
+     "kecamatan": "Asakota",
+     "luas_irisan_km2": 0.056,
+     "porsi_kelurahan": 0.0071,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.05.1001",
+     "kelurahan": "Monggonao",
+     "kecamatan": "Mpunda",
+     "luas_irisan_km2": 0.011,
+     "porsi_kelurahan": 0.0176,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.05.1004",
+     "kelurahan": "Sambinae",
+     "kecamatan": "Mpunda",
+     "luas_irisan_km2": 0.002,
+     "porsi_kelurahan": 0.0004,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    }
+   ]
+  },
+  {
+   "id": "SRN-03",
+   "nama": "Sirene Jatiwangi",
+   "luas_wilayah_km2": 3.116,
+   "penduduk_tercover": null,
+   "kelurahan": [
+    {
+     "kode": "52.72.03.1006",
+     "kelurahan": "Ule",
+     "kecamatan": "Asakota",
+     "luas_irisan_km2": 0.931,
+     "porsi_kelurahan": 0.0949,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.03.1002",
+     "kelurahan": "Jatiwangi",
+     "kecamatan": "Asakota",
+     "luas_irisan_km2": 0.829,
+     "porsi_kelurahan": 0.1041,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1003",
+     "kelurahan": "Sarae",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.507,
+     "porsi_kelurahan": 1.0,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.03.1001",
+     "kelurahan": "Melayu",
+     "kecamatan": "Asakota",
+     "luas_irisan_km2": 0.492,
+     "porsi_kelurahan": 0.7979,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1013",
+     "kelurahan": "Pane",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.103,
+     "porsi_kelurahan": 0.4262,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1002",
+     "kelurahan": "Nae",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.09,
+     "porsi_kelurahan": 0.3221,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1004",
+     "kelurahan": "Tanjung",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.09,
+     "porsi_kelurahan": 0.1632,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.01.1014",
+     "kelurahan": "Dara",
+     "kecamatan": "Rasanae Barat",
+     "luas_irisan_km2": 0.078,
+     "porsi_kelurahan": 0.0939,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    }
+   ]
+  },
+  {
+   "id": "SRN-04",
+   "nama": "Sirene Penatoi",
+   "luas_wilayah_km2": 3.139,
+   "penduduk_tercover": null,
+   "kelurahan": [
+    {
+     "kode": "52.72.05.1005",
+     "kelurahan": "Penatoi",
+     "kecamatan": "Mpunda",
+     "luas_irisan_km2": 0.678,
+     "porsi_kelurahan": 0.9994,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.04.1011",
+     "kelurahan": "Rabangodu Utara",
+     "kecamatan": "Raba",
+     "luas_irisan_km2": 0.632,
+     "porsi_kelurahan": 0.7691,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.04.1001",
+     "kelurahan": "Penaraga",
+     "kecamatan": "Raba",
+     "luas_irisan_km2": 0.511,
+     "porsi_kelurahan": 0.7217,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.05.1006",
+     "kelurahan": "Lewirato",
+     "kecamatan": "Mpunda",
+     "luas_irisan_km2": 0.487,
+     "porsi_kelurahan": 0.9899,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.04.1009",
+     "kelurahan": "Rite",
+     "kecamatan": "Raba",
+     "luas_irisan_km2": 0.24,
+     "porsi_kelurahan": 0.4182,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.05.1007",
+     "kelurahan": "Mande",
+     "kecamatan": "Mpunda",
+     "luas_irisan_km2": 0.199,
+     "porsi_kelurahan": 0.308,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.04.1007",
+     "kelurahan": "Rabangodu Selatan",
+     "kecamatan": "Raba",
+     "luas_irisan_km2": 0.136,
+     "porsi_kelurahan": 0.1901,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.05.1010",
+     "kelurahan": "Matakando",
+     "kecamatan": "Mpunda",
+     "luas_irisan_km2": 0.125,
+     "porsi_kelurahan": 0.0242,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.05.1001",
+     "kelurahan": "Monggonao",
+     "kecamatan": "Mpunda",
+     "luas_irisan_km2": 0.051,
+     "porsi_kelurahan": 0.0796,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.05.1002",
+     "kelurahan": "Sadia",
+     "kecamatan": "Mpunda",
+     "luas_irisan_km2": 0.04,
+     "porsi_kelurahan": 0.0479,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.04.1003",
+     "kelurahan": "Penanae",
+     "kecamatan": "Raba",
+     "luas_irisan_km2": 0.035,
+     "porsi_kelurahan": 0.0044,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    },
+    {
+     "kode": "52.72.05.1003",
+     "kelurahan": "Santi",
+     "kecamatan": "Mpunda",
+     "luas_irisan_km2": 0.011,
+     "porsi_kelurahan": 0.0168,
+     "penduduk_kelurahan": null,
+     "penduduk_tercover": null
+    }
+   ]
+  }
+ ]
+}
