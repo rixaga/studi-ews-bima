@@ -267,14 +267,14 @@ function pasangLapisan(): void {
     type: "line",
     source: "sungai",
     layout: { "line-cap": "round", "line-join": "round" },
-    paint: { "line-color": "#ffffff", "line-opacity": 0.85, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 4.5, 13, 7, 16, 11] },
+    paint: { "line-color": "#ffffff", "line-opacity": 0.95, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 6.5, 13, 9, 16, 14] },
   });
   tambah({
     id: "ews-sungai",
     type: "line",
     source: "sungai",
     layout: { "line-cap": "round", "line-join": "round" },
-    paint: { "line-color": "#0277BD", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 2.5, 13, 4, 16, 7] },
+    paint: { "line-color": "#0091EA", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 3.5, 13, 5.5, 16, 9] },
   });
   tambah({
     id: "ews-kel-selubung",
@@ -287,7 +287,8 @@ function pasangLapisan(): void {
     id: "ews-kel",
     type: "line",
     source: "kelurahan",
-    paint: { "line-color": "#757575", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 0.8, 15, 1.6], "line-dasharray": [3, 2], "line-opacity": 0.9 },
+    layout: { "line-cap": "round" },
+    paint: { "line-color": "#6D4C41", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.6, 15, 2.6], "line-dasharray": [0.1, 2], "line-opacity": 0.95 },
   });
   tambah({
     id: "ews-kec-selubung",
@@ -300,10 +301,10 @@ function pasangLapisan(): void {
     id: "ews-kec",
     type: "line",
     source: "kecamatan",
-    paint: { "line-color": "#37474F", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.5, 15, 2.5], "line-dasharray": [4, 3], "line-opacity": 0.9 },
+    paint: { "line-color": "#111111", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.8, 15, 2.8], "line-dasharray": [6, 3], "line-opacity": 1 },
   });
   tambah({ id: "ews-kota-selubung", type: "line", source: "kota", paint: { "line-color": "#fff", "line-width": 5, "line-opacity": 0.8 } });
-  tambah({ id: "ews-kota", type: "line", source: "kota", paint: { "line-color": "#111", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 2.2, 13, 3] } });
+  tambah({ id: "ews-kota", type: "line", source: "kota", paint: { "line-color": "#8E2430", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 3, 13, 4.5] } });
   tambah({
     id: "ews-kel-label",
     type: "symbol",
@@ -339,7 +340,7 @@ function pasangLapisan(): void {
     },
   });
   tambah({ id: "ews-radius-isi", type: "fill", source: "buffer", paint: { "fill-color": "#00E676", "fill-opacity": 0.08 } });
-  tambah({ id: "ews-radius", type: "line", source: "buffer", paint: { "line-color": "#00C853", "line-width": 2, "line-dasharray": [3, 2] } });
+  tambah({ id: "ews-radius", type: "line", source: "buffer", paint: { "line-color": "#00C853", "line-width": 2.2, "line-dasharray": [2, 2] } });
   tambah({
     id: "ews-titik",
     type: "symbol",
@@ -368,6 +369,10 @@ function pasangLapisan(): void {
     },
     paint: { "text-color": "#1c1c1f", "text-halo-color": "#fff", "text-halo-width": 1.6 },
   });
+
+  // Sungai di atas semua garis lain, tepat di bawah ikon peralatan.
+  map.moveLayer("ews-sungai-selubung", "ews-titik");
+  map.moveLayer("ews-sungai", "ews-titik");
 
   const [w, s, e, n] = batasKota();
   map.fitBounds([w, s, e, n], { padding: 40, duration: 0 });

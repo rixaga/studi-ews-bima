@@ -92,7 +92,7 @@
                   <p class="label-grup">Peralatan terpasang</p>
                   <label class="switch"><input id="tog-pengendali" type="checkbox" checked /> <span class="ikon-legenda" data-ikon="pengendali"></span> Unit pengendali (Pusdalops)</label>
                   <label class="switch"><input id="tog-sirine" type="checkbox" checked /> <span class="ikon-legenda" data-ikon="sirine"></span> Sirene (diseminasi)</label>
-                  <label class="switch"><input id="tog-radius" type="checkbox" checked /> <i class="garis garis-radius"></i> Radius sirene 1 km</label>
+                  <label class="switch"><input id="tog-radius" type="checkbox" checked /> <i class="garis" style="border-top:2.5px dashed #00C853"></i> Radius sirene 1 km</label>
                   <label class="switch"><input id="tog-sensor" type="checkbox" checked /> <span class="ikon-legenda" data-ikon="sensor"></span> Sensor TMA (pemantauan)</label>
                   <label class="switch"><input id="tog-penguat" type="checkbox" checked /> <span class="ikon-legenda" data-ikon="penguat"></span> Penguat komunikasi</label>
                   <label class="switch"><input id="tog-label" type="checkbox" checked /> Nama titik</label>
@@ -100,16 +100,16 @@
                 <section>
                   <p class="label-grup">Batas wilayah</p>
                   <p class="tetap">Batas Kota Bima</p>
-                  <ul class="kelas"><li><i class="garis garis-kab"></i> Kota, hitam tebal, gabungan poligon kelurahan</li></ul>
+                  <ul class="kelas"><li><i class="garis" style="border-top:4px solid #8E2430"></i> Kota, merah marun tebal, gabungan poligon kelurahan</li></ul>
                   <label class="switch"><input id="tog-kec" type="checkbox" checked /> Batas kecamatan</label>
-                  <ul class="kelas"><li><i class="garis garis-kec"></i> 5 kecamatan, gabungan poligon kelurahan</li></ul>
+                  <ul class="kelas"><li><i class="garis" style="border-top:2.5px dashed #111;border-image:repeating-linear-gradient(90deg,#111 0 10px,transparent 10px 15px) 1"></i> 5 kecamatan, hitam putus-putus panjang</li></ul>
                   <label class="switch"><input id="tog-kel" type="checkbox" checked /> Batas kelurahan</label>
-                  <ul class="kelas"><li><i class="garis garis-desa"></i> 41 kelurahan, cahyadsn/wilayah_boundaries (MIT)</li></ul>
+                  <ul class="kelas"><li><i class="garis" style="border-top:3px dotted #6D4C41"></i> 41 kelurahan, cokelat titik-titik (cahyadsn/wilayah_boundaries, MIT)</li></ul>
                 </section>
                 <section>
                   <p class="label-grup">Banjir 2016 &amp; aliran</p>
                   <label class="switch"><input id="tog-sungai" type="checkbox" checked /> Sungai (peta inundasi 2016)</label>
-                  <ul class="kelas"><li><i class="garis" style="border-top:4px solid #0277BD"></i> Diambil dari peta JPEG; di pusat kota tertutup genangan</li></ul>
+                  <ul class="kelas"><li><i class="garis" style="border-top:5px solid #0091EA;box-shadow:0 0 0 1.5px #fff"></i> Biru tebal di atas garis lain; diambil dari peta JPEG; di pusat kota tertutup genangan</li></ul>
                   <label class="switch"><input id="tog-genangan" type="checkbox" /> Genangan banjir Desember 2016</label>
                   <ul class="kelas" id="genangan-legenda" hidden>
                     <li><i class="kotak-isi" style="background:#FFE082"></i> &lt; 25 cm</li>
