@@ -263,11 +263,18 @@ function pasangLapisan(): void {
     paint: { "fill-color": ["match", ["get", "kelas"], 1, "#FFE082", 2, "#FFB74D", "#E57373"], "fill-opacity": 0.6 },
   });
   tambah({
+    id: "ews-sungai-selubung",
+    type: "line",
+    source: "sungai",
+    layout: { "line-cap": "round", "line-join": "round" },
+    paint: { "line-color": "#ffffff", "line-opacity": 0.85, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 4.5, 13, 7, 16, 11] },
+  });
+  tambah({
     id: "ews-sungai",
     type: "line",
     source: "sungai",
     layout: { "line-cap": "round", "line-join": "round" },
-    paint: { "line-color": "#00B0FF", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1.4, 15, 3] },
+    paint: { "line-color": "#0277BD", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 2.5, 13, 4, 16, 7] },
   });
   tambah({
     id: "ews-kel-selubung",
@@ -512,7 +519,7 @@ function sambungKontrol(): void {
   tampil("tog-label", ["ews-titik-label"]);
   tampil("tog-kec", ["ews-kec", "ews-kec-label"]);
   tampil("tog-kel", ["ews-kel", "ews-kel-label"]);
-  tampil("tog-sungai", ["ews-sungai"]);
+  tampil("tog-sungai", ["ews-sungai", "ews-sungai-selubung"]);
   const legenda = (input: string, lapisan: string[], legendaId: string) => {
     const el = $<HTMLInputElement>(input);
     el.addEventListener("change", () => {
